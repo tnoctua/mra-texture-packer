@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://bves5va0g7h05"]
+
+[ext_resource type="Script" uid="uid://c8772fchd2x5t" path="res://addons/mra_texture_packer/src/mra_texture_packer_dock.gd" id="1_ddyl3"]
+[ext_resource type="Texture2D" uid="uid://otw5qskkb3i3" path="res://addons/mra_texture_packer/sample/0.png" id="2_ljqi4"]
+[ext_resource type="Texture2D" uid="uid://e7eb5tj30m47" path="res://addons/mra_texture_packer/sample/1.png" id="3_npyky"]
+[ext_resource type="Texture2D" uid="uid://btvjxvln7ipqq" path="res://addons/mra_texture_packer/sample/2.png" id="4_y0a12"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hapov"]
+font_size = 20
+
+[node name="MRA Texture Packer" type="VBoxContainer" unique_id=1664172817]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -205.0
+offset_right = 205.0
+offset_bottom = 217.0
+grow_horizontal = 2
+script = ExtResource("1_ddyl3")
+
+[node name="TextureSelectionContainer" type="VBoxContainer" parent="." unique_id=580728109]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TextureSelectionContainer" unique_id=97276538]
+layout_mode = 2
+text = "Textures to Convert"
+label_settings = SubResource("LabelSettings_hapov")
+horizontal_alignment = 1
+
+[node name="TextureSelectionHBox" type="HBoxContainer" parent="TextureSelectionContainer" unique_id=1595515330]
+layout_mode = 2
+alignment = 1
+
+[node name="MetallicVBox" type="VBoxContainer" parent="TextureSelectionContainer/TextureSelectionHBox" unique_id=2104535570]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TextureSelectionContainer/TextureSelectionHBox/MetallicVBox" unique_id=1656883338]
+layout_mode = 2
+text = "Metallic"
+horizontal_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="TextureSelectionContainer/TextureSelectionHBox/MetallicVBox" unique_id=1419069713]
+texture_filter = 1
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture_normal = ExtResource("2_ljqi4")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="FileDialog" type="FileDialog" parent="TextureSelectionContainer/TextureSelectionHBox/MetallicVBox" unique_id=2000805377]
+oversampling_override = 1.0
+title = "Open a File"
+initial_position = 4
+size = Vector2i(1280, 720)
+file_mode = 0
+filters = PackedStringArray("*.png, *jpg; Images; image/png, image/jpeg")
+show_hidden_files = false
+
+[node name="RoughnessVBox" type="VBoxContainer" parent="TextureSelectionContainer/TextureSelectionHBox" unique_id=1029538368]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TextureSelectionContainer/TextureSelectionHBox/RoughnessVBox" unique_id=132995762]
+layout_mode = 2
+text = "Roughness"
+horizontal_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="TextureSelectionContainer/TextureSelectionHBox/RoughnessVBox" unique_id=29849249]
+texture_filter = 1
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture_normal = ExtResource("3_npyky")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="FileDialog" type="FileDialog" parent="TextureSelectionContainer/TextureSelectionHBox/RoughnessVBox" unique_id=2062878954]
+oversampling_override = 1.0
+title = "Open a File"
+initial_position = 4
+size = Vector2i(1280, 720)
+file_mode = 0
+filters = PackedStringArray("*.png, *jpg; Images; image/png, image/jpeg")
+show_hidden_files = false
+
+[node name="AmbientOcclusionVBox" type="VBoxContainer" parent="TextureSelectionContainer/TextureSelectionHBox" unique_id=116019110]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TextureSelectionContainer/TextureSelectionHBox/AmbientOcclusionVBox" unique_id=188841262]
+layout_mode = 2
+text = "Ambient"
+horizontal_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="TextureSelectionContainer/TextureSelectionHBox/AmbientOcclusionVBox" unique_id=656523996]
+texture_filter = 1
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture_normal = ExtResource("4_y0a12")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="FileDialog" type="FileDialog" parent="TextureSelectionContainer/TextureSelectionHBox/AmbientOcclusionVBox" unique_id=375113784]
+oversampling_override = 1.0
+title = "Open a File"
+initial_position = 4
+size = Vector2i(1280, 720)
+file_mode = 0
+filters = PackedStringArray("*.png, *jpg; Images; image/png, image/jpeg")
+show_hidden_files = false
+
+[node name="HSeparator" type="HSeparator" parent="." unique_id=363945038]
+layout_mode = 2
+
+[node name="OutputSelectionContainer" type="VBoxContainer" parent="." unique_id=497249690]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="OutputSelectionContainer" unique_id=859652763]
+layout_mode = 2
+text = "Output Location"
+label_settings = SubResource("LabelSettings_hapov")
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="OutputSelectionContainer" unique_id=676615734]
+layout_mode = 2
+text = "res://"
+
+[node name="FileDialog" type="FileDialog" parent="OutputSelectionContainer" unique_id=364268369]
+oversampling_override = 1.0
+title = "Open a Directory"
+initial_position = 4
+size = Vector2i(1280, 720)
+file_mode = 2
+show_hidden_files = false
+
+[node name="HSeparator-2" type="HSeparator" parent="." unique_id=472971565]
+layout_mode = 2
+
+[node name="BakeButton" type="Button" parent="." unique_id=238556202]
+layout_mode = 2
+text = "Bake MRA"
+
+[connection signal="pressed" from="TextureSelectionContainer/TextureSelectionHBox/MetallicVBox/TextureButton" to="." method="_on_metallic_button_pressed"]
+[connection signal="file_selected" from="TextureSelectionContainer/TextureSelectionHBox/MetallicVBox/FileDialog" to="." method="_on_metallic_file_selected"]
+[connection signal="pressed" from="TextureSelectionContainer/TextureSelectionHBox/RoughnessVBox/TextureButton" to="." method="_on_roughness_button_pressed"]
+[connection signal="file_selected" from="TextureSelectionContainer/TextureSelectionHBox/RoughnessVBox/FileDialog" to="." method="_on_roughness_file_selected"]
+[connection signal="pressed" from="TextureSelectionContainer/TextureSelectionHBox/AmbientOcclusionVBox/TextureButton" to="." method="_on_ambient_occlusion_button_pressed"]
+[connection signal="file_selected" from="TextureSelectionContainer/TextureSelectionHBox/AmbientOcclusionVBox/FileDialog" to="." method="_on_ambient_file_selected"]
+[connection signal="pressed" from="OutputSelectionContainer/Button" to="." method="_on_destination_button_pressed"]
+[connection signal="dir_selected" from="OutputSelectionContainer/FileDialog" to="." method="_on_destination_path_selected"]
+[connection signal="pressed" from="BakeButton" to="." method="_on_bake_button_pressed"]
